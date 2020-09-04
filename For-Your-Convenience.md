@@ -4,6 +4,8 @@ Remember, the convenience commands are, in the end, purely optional. But, for ad
 cd /location/of/your/choice
 wget https://raw.githubusercontent.com/SSModelGit/DokerFiles/master/comparch/ca-dock-setup.sh
 ```
+The result of running those commands should look like this: (you don't need to download it to the ~/.local/bin, but it _is_ a nice place to download to)
+![Result of running wget to download the convenience aliases](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/wget_convenience_script.png)
 
 Now that you've downloaded it, whenever you want to use the aliases within, source that in terminal. That's done by running the following (ideally, it has no output):
 ```bash
