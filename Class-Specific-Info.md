@@ -65,7 +65,8 @@ Volumes are spaces set aside by Docker within your computer that aren't accessib
 
 This means any work you do on a volume from a container will stay, even after you break and delete the container - and without the risk of destroying your main system! And of course, that means **don't delete your volume unless you're absolutely positive that you're okay with losing all the stored data**.
 
-Do remember that volumes only retain the files saved inside them. When you install additional packages inside the container, those packages aren't saved by default within the volume, and so will be removed along with the container. The next time you instantiate the container, you'll have to reinstall your desired additional packages.
+Do remember that volumes only retain the files saved inside them. When you install additional packages inside the container, those packages aren't saved by default within the volume, and so will be removed along with the container. The next time you instantiate the container, you'll have to reinstall your desired additional packages. 
+* Example: While working in the container, you store your work in the mounted volume named `caV`. You preferred Atom as an editor, so you installed that within the container as well via `sudo apt install atom`. After a while, you finish your work within the container, and upon exiting, you delete the container. Later, you make a new container and mount the `caV` volume once more. You'll be able to access the data stored in volume from the previous container; however, Atom is no longer installed.
 
 ## Exiting the Container
 A simple task - simply type `exit` in terminal, and you'll return to your regular terminal session. Generally, terminals have indicators of what user is using the terminal, and after exiting, you should notice a change here, like below.
