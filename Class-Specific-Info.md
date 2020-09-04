@@ -1,9 +1,77 @@
-# Running the Class Docker image: First Time Instantiation
-## Mounts
-## Protecting Work &#8594; Volumes!
+# Running the Class Docker image
+[Note: This page does **not** require knowledge from the Docker Basics section. This page just covers what you need to know to run and interact with the image provided for the class, so that you can use it effectively as a development environment.]
+
+We've made an image for you to use for this class! To start using it, pull it from Docker Hub, essentially the GitHub for Docker, using the command below. If you manage to break your copy of the image somehow, you can also use this command to pull a new fixed version of the image.
+```bash
+docker pull sswaminathan235/olin:comparch
+```
+The result should look like this:
+[**INSERT IMAGE**]
+To verify that you've downloaded the image, you can use the `docker images` command like shown in the screenshot below:
+[**INSERT IMAGE**]
+
+The first time you 'run' a Docker image, you're actually instantiating one version of it in what's called a container. Think of a container like a simple virtual machine, and the image as the machine's starting point. The container instantiated will contain all the stuff packaged into the image. You can enter and exit the container as you wish; create, edit, and compile programs within; push internal repos to GitHub; and even break it. Through all this, the image will remain untouched and unchanged, i.e. changes to the container will remain separate from the image. It's a convenient abstraction, but it also means that every time you simply run an image, it creates a new container, a new simulated machine - and by default, each container's memory is separate. This leads to an important distinction: **instantiating** the container, and **restarting** the container. (For those worrying about how memory is handled, fret not - we'll get to it in the section on Mounts). Because the commands for instantiation, restarting, and general cleanup can be tedious to remember, we've included convenience commands to take care of that. Just know that they exist for now, they'll be explained at the end of the page.
+
+## First Time Instantiation
+Container instantiation is important, because it gives the chance to define a lot of container settings that cannot be changed post-instantiation. To start off, below is the command needed to instantiate the class Docker image for the first time. We'll break it down next.
+```bash
+docker run -it --network=host --privileged \
+-e DISPLAY=$DISPLAY -e QT_GRAPHICSSYSTEM=native -e HOME=/home/comparch --workdir=/home/comparch/volumes \
+-v caV:/home/comparch/volumes -v "/home/$USER/:/home/comparch/host/:rw" \
+-v "/media/$USER/:/media/$USER/:rw" -v "/dev/:/dev/:rw" -v "/tmp/.X11-unix:/tmp/.X11-unix" -v "/etc/timezone:/etc/timezone" \
+--name=ca-work-20 sswaminathan235/olin:comparch
+```
+Running the command should give the output shown in the image below:
+[**INSERT IMAGE**]
+As stated, you can safely ignore the warnings for now - unless you plan on using the MARS MIPS Simulator, there won't be any issues.
+
+Now, let's breakdown the command's parts:
+* `docker run -it`: Run the image interactively, so that we can actually enter and type commands, treat it like a regular computer.
+* `--network=host`: 
+* `--privileged`: Give the container a lot of access to the host machine without worrying about privileges. This actually **removes** the benefit of isolation, so feel free to remove it if you please. However, in case you are trying to access USB ports or such from within a container, this makes your life much easier.
+* `-e DISPLAY=$DISPLAY -e QT_GRAPHICSSYSTEM=native -e HOME=/home/comparch --workdir=/home/comparch/volumes`:
+  * The `-e` flag means that you're setting an environment variable, like the `USER` variable.
+  * In this case, we're setting variables to dictate what display settings to use, set our home directory to `/home/comparch/`
+  * The `--workdir` is another nice command that sets where the container will start up in. We have it in the `/home/comparch/volumes` folder.
+* `-v caV:/home/comparch/volumes -v "/home/$USER/:/home/comparch/host/:rw"`
+  * The `-v` flag is for mounting a volume or host folder onto the container. It's discussed more in the following section.
+  * These mounts are for memory - a volume to store work, and access to your regular home folder if you ever need it.
+  * You can change the mounted folder to what you prefer (from `/home/$USER/` to the folder of your choice). Unless you really want to, hold off on changing the volume name (`caV`).
+* `-v "/media/$USER/:/media/$USER/:rw" -v "/dev/:/dev/:rw" -v "/tmp/.X11-unix:/tmp/.X11-unix" -v "/etc/timezone:/etc/timezone"`
+  * Convenience mounts for handling ports, media devices like USBs, display ports, and internal time zones.
+* `--name=ca-work-20`: This sets the name of the container. This is important - when you access the container later, you'll use this name. Similar to the volume name, try and hold off on changing the name - the convenience scripts assume that you use this name.
+* `sswaminathan235/olin:comparch`: The name of the image used as the container's base.
+
+Once inside, you'll notice access to a few programs like Emacs, IVerilog, and GTKWave. You should be able to call them from the command line like you would outside of the container.
+
+### Mounts
+How does one store data? Well, as long as the container is not deleted, any changes made within it will persist between sessions. However, once you delete the container all the data is lost. This almost ruins the niceness of Docker - but fear not, volumes and mounts exist!
+
+Mounts allow you to access parts of your computer from within the container, with all other aspects of isolation intact. This means if you mount a folder from your computer to the container, you'll be able to see the contents of that folder within the container. And, if you set your permissions right, you can even create/edit content within that folder. 
+* In the instantiation command above, it mounts the home directory of your computer.
+* You can then access all folders and subfolders within your home directory from within the container. 
+
+**Don't do your work in this, though!** All changes made to the home directory will stay even after you delete the container, meaning you could truly break your computer from within the container! The mount exists just as an easy for you to transfer files when necessary.
+
+Where to work then? We advocate using _volumes_.
+### Protecting Work &#8594; Volumes!
+Volumes are spaces set aside by Docker within your computer that aren't accessible by anything on your main computer, and vice versa. As long as the volume itself isn't deleted, the data on it persists; deleting attached containers does not delete the volume. 
+* Volumes created to be attached to a container will persist even after that container is removed.
+* Containers can be connected to existing volumes, letting later containers view information created by older containers. 
+
+This means any work you do on a volume from a container will stay, even after you break and delete the container - and without the risk of destroying your main system! And of course, that means **don't delete your volume unless you're absolutely positive that you're okay with losing all the stored data**.
+
+Do remember that volumes only retain the files saved inside them. When you install additional packages inside the container, those packages aren't saved by default within the volume, and so will be removed along with the container. The next time you instantiate the container, you'll have to reinstall your desired additional packages.
 
 ## Exiting the Container
+A simple task - simply type `exit` in terminal, and you'll return to your regular terminal session. Generally, terminals have indicators of what user is using the terminal, and after exiting, you should notice a change here, like below.
+[**INSERT IMAGE**]
 ## Restarting the Container
+As mentioned earlier, as long as the container is not deleted it will retain its state/data from the previous session. Hence, it's quite useful to know how to re-enter an exited container. The command for this is rather simple, as well:
+```bash
+docker start -ai ca-work-20
+```
+It's fairly self-explanatory: the `ca-work-20` is the container name, and the `-ai` tells Docker to start the container in an interactive mode with all the terminal outputs attached (i.e. made visible).
 
 # Additional Tips for Living in the Container
 For the most part, it's the standard terminal-based Ubuntu experience. `cd` around to folders, `ls` to see what's happening inside, use editors to access and change files (Vim and Emacs come pre-installed). Since the image is an Ubuntu environment, you can use `apt-get` commands to install additional programs. For example, if you don't like the provided editors, install Atom or VS Code using their command-line methods (though Atom has been verified to work in the class image, we didn't include it in the image default, for no particular reason). For clarity's sake, a quick rundown of the image's default file structure is shown below - it assumes you used the initialization command above / alias in the convenience script:
