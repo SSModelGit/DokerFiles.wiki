@@ -6,9 +6,12 @@ We've made an image for you to use for this class! To start using it, pull it fr
 docker pull sswaminathan235/olin:comparch
 ```
 The result should look like this:
-[**INSERT IMAGE**]
+
+![Image of terminal output after pulling the class Docker image](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/docker_pull_image.png)
+
 To verify that you've downloaded the image, you can use the `docker images` command like shown in the screenshot below:
-[**INSERT IMAGE**]
+
+![Image of terminal output after running docker images command](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/docker_images_verify.png)
 
 The first time you 'run' a Docker image, you're actually instantiating one version of it in what's called a container. Think of a container like a simple virtual machine, and the image as the machine's starting point. The container instantiated will contain all the stuff packaged into the image. You can enter and exit the container as you wish; create, edit, and compile programs within; push internal repos to GitHub; and even break it. Through all this, the image will remain untouched and unchanged, i.e. changes to the container will remain separate from the image. It's a convenient abstraction, but it also means that every time you simply run an image, it creates a new container, a new simulated machine - and by default, each container's memory is separate. This leads to an important distinction: **instantiating** the container, and **restarting** the container. (For those worrying about how memory is handled, fret not - we'll get to it in the section on Mounts). Because the commands for instantiation, restarting, and general cleanup can be tedious to remember, we've included convenience commands to take care of that. Just know that they exist for now, they'll be explained at the end of the page.
 
@@ -22,7 +25,8 @@ docker run -it --network=host --privileged \
 --name=ca-work-20 sswaminathan235/olin:comparch
 ```
 Running the command should give the output shown in the image below:
-[**INSERT IMAGE**]
+
+![Image of terminal output after instantiating container via command above](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/container_instantiation.png)
 As stated, you can safely ignore the warnings for now - unless you plan on using the MARS MIPS Simulator, there won't be any issues.
 
 Now, let's breakdown the command's parts:
@@ -65,7 +69,9 @@ Do remember that volumes only retain the files saved inside them. When you insta
 
 ## Exiting the Container
 A simple task - simply type `exit` in terminal, and you'll return to your regular terminal session. Generally, terminals have indicators of what user is using the terminal, and after exiting, you should notice a change here, like below.
-[**INSERT IMAGE**]
+
+![Image of terminal output after exiting container](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/exit_container.png)
+
 ## Restarting the Container
 As mentioned earlier, as long as the container is not deleted it will retain its state/data from the previous session. Hence, it's quite useful to know how to re-enter an exited container. The command for this is rather simple, as well:
 ```bash
