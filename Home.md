@@ -17,8 +17,8 @@ Even for those of you who installed Docker in the past, this is an important che
 
 ## Wiki Pages
 With Docker installed, explore the Wiki at your leisure! Note that you could just skip to the Class Specific Info. The 'Basics' page is there to help ease you into the Docker workflow and answer questions you may have up front, but it's not necessary.
-* [Useful Docker Basics](https://github.com/SSModelGit/DokerFiles/wiki/Useful-Docker-Basics)
-  * [What are images, containers, ...](https://github.com/SSModelGit/DokerFiles/wiki/What-are-...)
-  * [Basic Commands](https://github.com/SSModelGit/DokerFiles/wiki/Basic-Commands)
+* [Useful Docker Basics](https://github.com/SSModelGit/DokerFiles/wiki/Useful-Docker-Basics) (wip)
+  * [What are images, containers, ...](https://github.com/SSModelGit/DokerFiles/wiki/What-are-...) (wip)
+  * [Basic Commands](https://github.com/SSModelGit/DokerFiles/wiki/Basic-Commands) (wip)
 * [Class Specific Info](https://github.com/SSModelGit/DokerFiles/wiki/Class-Specific-Info)
   * [Convenience Commands](https://github.com/SSModelGit/DokerFiles/wiki/For-Your-Convenience)
