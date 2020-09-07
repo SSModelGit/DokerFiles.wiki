@@ -16,7 +16,7 @@ To verify that you've downloaded the image, you can use the `docker images` comm
 The first time you 'run' a Docker image, you're actually instantiating one version of it in what's called a container. Think of a container like a simple virtual machine, and the image as the machine's starting point. The container instantiated will contain all the stuff packaged into the image. You can enter and exit the container as you wish; create, edit, and compile programs within; push internal repos to GitHub; and even break it. Through all this, the image will remain untouched and unchanged, i.e. changes to the container will remain separate from the image. It's a convenient abstraction, but it also means that every time you simply run an image, it creates a new container, a new simulated machine - and by default, each container's memory is separate. This leads to an important distinction: **instantiating** the container, and **restarting** the container. (For those worrying about how memory is handled, fret not - we'll get to it in the section on Mounts). Because the commands for instantiation, restarting, and general cleanup can be tedious to remember, we've included convenience commands to take care of that. Just know that they exist for now, they'll be explained at the end of the page.
 
 ## First Time Instantiation
-Container instantiation is important, because it gives the chance to define a lot of container settings that cannot be changed post-instantiation. To start off, below is the command needed to instantiate the class Docker image for the first time. We'll break it down next.
+Container instantiation is important, because it gives the chance to define a lot of container settings that cannot be changed post-instantiation. To start off, below is the command needed in Linux to instantiate the class Docker image for the first time. We'll break it down next.
 ```bash
 docker run -it --network=host --privileged \
 -e DISPLAY=$DISPLAY -e QT_GRAPHICSSYSTEM=native -e HOME=/home/comparch --workdir=/home/comparch/volumes \
@@ -24,7 +24,11 @@ docker run -it --network=host --privileged \
 -v "/media/$USER/:/media/$USER/:rw" -v "/dev/:/dev/:rw" -v "/tmp/.X11-unix:/tmp/.X11-unix" -v "/etc/timezone:/etc/timezone" \
 --name=ca-work-20 sswaminathan235/olin:comparch
 ```
-Running the command should give the output shown in the image below:
+If you're in Windows, open up PowerShell, and run the below command instead. Remember to change the placeholders `<your-ip>` and `<username>` to match what you have on your system (i.e. the IP and username on your machine). 
+```bash
+docker run -it --network host -e DISPLAY=your-ip:0.0 -e HOME=/home/comparch -e QT_GRAPHICSSYSTEM=native --workdir=/home/comparch/volumes -v caV:/home/comparch/volumes -v C:\Users\username\Documents:/home/comparch/host --privileged --name=ca-work-20 sswaminathan235/olin:comparch
+```
+Running the command should give the output shown in the image below (regardless of system):
 
 ![Image of terminal output after instantiating container via command above](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/container_instantiation.png)
 As stated, you can safely ignore the warnings for now - unless you plan on using the MARS MIPS Simulator, there won't be any issues.
@@ -40,9 +44,11 @@ Now, let's breakdown the command's parts:
 * `-v caV:/home/comparch/volumes -v "/home/$USER/:/home/comparch/host/:rw"`
   * The `-v` flag is for mounting a volume or host folder onto the container. It's discussed more in the following section.
   * These mounts are for memory - a volume to store work, and access to your regular home folder if you ever need it.
-  * You can change the mounted folder to what you prefer (from `/home/$USER/` to the folder of your choice). Unless you really want to, hold off on changing the volume name (`caV`).
+  * You can change the mounted folder to what you prefer (from `/home/$USER/` to the folder of your choice). However, the folder you're mounting needs to already exist.
+  * Unless you really want to, hold off on changing the volume name (`caV`).
 * `-v "/media/$USER/:/media/$USER/:rw" -v "/dev/:/dev/:rw" -v "/tmp/.X11-unix:/tmp/.X11-unix" -v "/etc/timezone:/etc/timezone"`
   * Convenience mounts for handling ports, media devices like USBs, display ports, and internal time zones.
+  * Because of how filesystems work, similar mounts are not made in the Windows-specific command. This means containers in Windows started via our provided command can't access USB ports. The displays will still work.
 * `--name=ca-work-20`: This sets the name of the container. This is important - when you access the container later, you'll use this name. Similar to the volume name, try and hold off on changing the name - the convenience scripts assume that you use this name.
 * `sswaminathan235/olin:comparch`: The name of the image used as the container's base.
 
@@ -124,4 +130,6 @@ This will prevent internal computer connections from accessing your display mana
 access control enabled, only authorized clients can connect
 ```
 # Convenience Commands
+The convenience commands provided are meant for Linux systems. None have been made for Windows yet.
+
 Aliases are convenient ways of essentially hotkey-ing short word commands to more complex ones. For example, by default Ubuntu provides the alias `ll` for `ls -alF`. This means that normally, when you type `ll` into a terminal, it is interpreted as `ls -alF`, but that extra effort is removed for you. Likewise, the convenience commands we provide are aliases that shorten the commands you need to run the class container. For more information on how to use them, head [here](https://github.com/SSModelGit/DokerFiles/wiki/For-Your-Convenience).
