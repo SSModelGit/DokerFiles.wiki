@@ -15,15 +15,15 @@ docker pull ubuntu:bionic
 ```
 The output should be as follows:
 
-**[INSERT IMAGE HERE]**
+![Terminal output of pulling Ubuntu Bionic Docker image](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/qt_pull_bionic.png)
 
 Now, _instantiate_ a container from that image, using `docker run -it --network host -v trialV:/trialV:rw ubuntu:bionic`. The output should be similar to what is shown as well. Note that the header to your terminal has changed to something different now. Keep in mind now that your terminal is completely occupied by the Docker container - unless you exit the Docker container, or use something like `tmux` to place it in the background, your terminal is now 'hosting' the Docker container.
 
-**[INSERT IMAGE HERE]**
+![Terminal output of instantiating container](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/qt_instant_container.png)
 
 Let's play around and see what is possible inside the container. In general, Docker images tend to not have any package lists to reduce their size, so if you want to download anything, the first step would be to update your lists: `apt-get update`. (Side note: Most Docker images, like the one we're using right now, default to `root` privileges; `sudo` is also typically not installed, which can be annoying permissions-wise. Our class image doesn't do that, so don't worry if you don't follow this.) The result should look like this - we can pull and update package lists from the internet, meaning our network connectivity is good.
 
-**[INSERT IMAGE HERE]**
+![Term. output of running apt update in container](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/qt_apt_update.png)
 
 First, let's make a little file. A classic way is to run the command below - check the contents afterwards by using `cat demo.txt`. The output should just have the line 'Quick Trial Time', sans quotes.
 ```bash
@@ -32,7 +32,8 @@ echo "Quick Trial Time" >> demo.txt
 
 A typical action inside a container is to download a repo from GitHub for work. For that, we need `git` - so let's install that. We'll also want an editor later, preferably with GUI, so let's install `emacs` as well. `apt-get install git emacs` - this is essentially the same as operating in a standard Ubuntu terminal. Your terminal output should be similar what's below:
 
-**[INSERT IMAGE HERE]**
+![Part of term. out. when running apt install command in container](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/qt_apt_install.png)
+(and more, truncated for brevity ...)
 
 `git` is ready, but before doing `git clone`, let's move into a location with memory persistence. Run `cd trialV` - the little blurb thing in terminal should change to `trialV/` as well now. We went here because unlike the rest of the container, `trialV/` is actually a folder mounted from a volume, and hence it will persist in system memory even after the container and image is deleted (more will come on this later). Now, let's clone a repo - either pick one yourself, or otherwise, just use this one:
 ```bash
@@ -40,11 +41,11 @@ git clone https://github.com/SSModelGit/DokerFiles.git
 ```
 (Replace the actual URL with the repo you'll be cloning).
 
-`cd` into that cloned folder now. A quick edit to the README might be nice, so let's use Emacs for that - `emacs README.md`. Instantly, a problem occurs - there's no way for Docker to normally use GUIs, since it's just a container service! Because of that, the editor has defaulted to terminal-display mode. You can go ahead and make edits if you'd like, but afterwards, exit the editor using `CTRL-x CTRL-c`. GUI  display issues are common to Docker - it's not always nice to work within terminal. The class image & provided commands (explained in the Class-Specific Info page) will help you get around this, so you shouldn't have to worry about that, but that's one of the reasons why we ask you use the commands provided.
+`cd` into that cloned folder now. A quick edit to the README might be nice, so let's use Emacs for that - `emacs README.md`. Instantly, a problem occurs - there's no way for Docker to normally use GUIs, since it's just a container service! Because of that, the editor has defaulted to terminal-display mode. You can go ahead and make edits if you'd like, but afterwards, exit the editor using `CTRL-x CTRL-c`. GUI  display issues are common to Docker, but it's not always nice to work within terminal. The class image & provided commands (explained in the Class-Specific Info page) will help you get around this, so you shouldn't have to worry about that, but that's one of the reasons why we ask you use the commands provided.
 
 Now, let's leave the Docker terminal alone for a bit. We can look at the status of Docker containers from the outside as well. Open up a new terminal, and run `docker ps`. This will give information on all the running containers - you should see something like follows:
 
-**[INSERT IMAGE HERE]**
+![Checking container status via docker ps](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/qt_init_docker_ps.png)
 
 There's a fair bit of information here, most self-explanatory. Some interesting points: if you don't specify the container name upfront, Docker will generate a name itself, and there's no standard naming method. When you need to refer to containers later, like we'll do in a second, you'll see that this becomes quite annoying. Before that, though, let's look at some more interesting things. 
  * Run `docker images` to see what images you've installed. The information isn't fascinating per se, but it's good to know how many images you have downloaded, since they take up space.
@@ -75,7 +76,9 @@ docker start -ai <container-name>
   * Perform the same checks of contents as before. You'll note that the `demo.txt` is not there, but the contents of `/trialV/` remain unchanged.
   * The image will always be unchanged regardless of what we do inside the containers, so when we make a new container, it will start afresh with the contents of the image _only_. This is useful many times, but also problematic for saving work. But, the volume is like a separate piece of memory attached to the container - so unless you remove the volume, the memory in it will always remain.
   * This will hold true if we delete the container(s), and/or delete the image itself, but not the volume. The container will lose any data not stored within a volume or mounted folder (from the host machine), but will not store anything else.
-`docker run -it --network host -v trialV:/trialV:rw ubuntu:bionic`
+```bash
+docker run -it --network host -v trialV:/trialV:rw ubuntu:bionic
+```
 
 We've now finished the quick trial. A lot of information was just thrown at you, and the next sections are meant to list it out again, cleanly. Before moving on, clean your Docker setup. None of the things you made here are necessary for the class, so feel free to delete as listed here.
 * To delete a Docker image, you first need to delete all containers that were instantiated from it. Docker volumes have no such restriction. To remove a container, use the following command. For `<container-id>`, you can either use the Container ID or Container Name that comes up when you run `docker ps -a`. (You also can't remove running containers, so stop those first)
