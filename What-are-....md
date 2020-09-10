@@ -1,1 +1,11 @@
-Lorem Ipsum
+# Concise Reviews
+What is Docker? It is, in short, a sandboxing tool. Docker uses images as frameworks to setup sandboxed environments, known as containers, which are isolated from the rest of the machine. For our purposes, this allows easy creation, removal, and recreation of safe, stable, ready-to-go work environments. The addition of mounts provides ways of interacting with the contents of the sandbox from the outside.
+
+## Images
+Images are the basis of containers. They are essentially built by packaging up Docker containers with the desired dependencies all ready to go. When a container is initialized, it copies the image's contents, i.e. the image provides the container's starting point. Hence, all containers can be started with dependencies already provided. Because containers are just copies, changes to a container does not affect an image directly. Containers made from the same image will therefore be the exact same at initialization. This leads to a nice benefit - if a container is ever messed up, just instantiate a new one. Assuming no further programs were previously installed after the past container's creation, the new container will be immediately ready to go. However, as images are already packaged up, this also implies that images cannot be directly altered - they need to either be rebuilt from scratch or packaged from an existing container.
+
+One way of thinking of images is that they are like GitHub repositories. Images can have multiple versions, and each image change is done via commit. The way of differentiating image versions is by the TAG property, while the actual image name is the IMAGE ID property. TAGs generally have no set naming practice, but the name `latest` will always link to the most recent version of an image. For example, `ubuntu:bionic` is the 18.04 version of Ubuntu, but `ubuntu:latest` will lead to the 20.04 version of Ubuntu. IMAGE IDs follow a standard naming practice: `repo-name/image-name`. For example the class image's repo is `sswaminathan235`, while the image name is `olin`. The specific version is `comparch`, and following the naming convention `IMAGE-ID:TAG`,  the full class image is named `sswaminathan235/olin:comparch`. Some images are hosted/verified by Docker itself, and are in the `_` repo. Those repos usually just use `image-name:tag`, like `ubuntu:bionic`, as opposed to `_/ubuntu:bionic`. 
+
+## Containers
+## Mounts
+### Volumes
