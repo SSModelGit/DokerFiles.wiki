@@ -28,6 +28,13 @@ If the below commands don't help you, take a look at possible commands via `dock
 * `docker rm <container-name>`
   * Remove a specified container.
 ## Mount/Volume related
+* `docker run ... -v <mount-path>:<container-path>:<permissions> ...`
+  * The `-v` commands specifies a mount in the container instantiation.
+  * `<mount-path>` is the absolute path to the file/folder to be mounted. If it is a folder on the host system, use the absolute path (ex. `/home/$USER/Documents/`). If is a volume, just use the volume name.
+  * Likewise, `<container-path>` is the path to the folder where the mounted folder will be accessed. If you want to access your mounted folder within container at `/home/mounted/`, then just use that. Docker will create the appropriate folder if it does not yet exist.
+  * `<permissions>` refers to how much the container can do with the mounted folder.
+    * `rw` means the container can read and write to the mounted folder - full edit access.
+    * `ro` means read-only.
 * `docker volume create <volume-name>`
   * Create a volume without attaching it to a container.
   * Note that when you tell Docker to mount a volume `v` to a container, if `v` does not already exist then Docker will create one automatically.
