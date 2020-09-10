@@ -112,8 +112,10 @@ Running Docker in terminal is like SSH-ing into another computer; in particular,
 
 Beyond this, the current documentation writer cannot provide help on `tmux`, as they are also unfamiliar with it. Apologies.
 
-## Using GUIs
-The container should be able to display GUIs via your machine's display manager by default, if you use the previously provided commands / convenience aliases. If, for some reason, the GUIs are still not displaying, you can still brute-force the display to work via `xhost`. To do so, run the following command in terminal before starting the container up:
+## Using GUIs (Version Specific!)
+The GUI displays depend on your computer running an XServer. Most Linux distributions ship with that running as the display manager, but Windows does not, causing the version difference.
+### Linux
+The container should be able to display GUIs via your machine's display manager by default, if you use the previously provided commands / convenience aliases. If, for some reason, the GUIs are still not displaying, it's likely because the `xserver` is acting up. (It's still working, but it's over-zealously blocking local connections, which we don't need right now). You can brute-force the display to work via `xhost`. To do so, run the following command in terminal before starting the container up:
 ```bash
 xhost +local:
 ```
@@ -129,6 +131,8 @@ This will prevent internal computer connections from accessing your display mana
 ```
 access control enabled, only authorized clients can connect
 ```
+### Windows
+The main issue with Windows is that rather than having a finicky XServer, there simply isn't one. While installing it, it's also possible to ensure that the problems in Linux don't appear, so all you have to do is install an XServer well. Rather than write up our own documentation, there's existing and easy to follow documentation out there. [This tutorial](https://cuneyt.aliustaoglu.biz/en/running-gui-applications-in-docker-on-windows-linux-mac-hosts/) covers a lot of material, but just jump to the **For Windows** section (the first one), and follow it through the settings customization of your XServer application. With that, you're all set! Just use the command provided, and make sure to replace the `<your-ip>` tag with your IP.
 # Convenience Commands
 The convenience commands provided are meant for Linux systems. None have been made for Windows yet.
 
