@@ -108,15 +108,17 @@ You can ignore the `installs/` folder, as it just contains the source code for b
 Occasionally, you might run into an issue where you're not given permission to edit a folder. Most of the time, it's best to listen and not edit the folder. However, in Docker, it turns out that sometimes folders in the home directory (i.e. folders whose locations are `/home/comparch/<something>`) also give permission issues. You _should_ have permission to edit these folders, and so to fix the issue, follow the steps below:
 
 Say a folder is not letting you edit its contents, like in the image below (here, we apparently don't have permission to edit the `volumes` folder).
-**[INSERT IMAGE]**
+![Example of permissions issue](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/chown_ex_issue.png)
 
 1. `cd ..` to the parent folder, like so. Run `ll` in terminal to see the permissions - note in the image below `volumes` has permissions `root:root`.
-**[INSERT IMAGE]**
+
+![How to move around to parent of problem folder](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/chown_ex_mvmt.png)
+
 2. Change permissions via the command below. Run `ll` again in terminal to confirm the change.
 ```bash
 sudo chown -R comparch:comparch <folder-name>
 ```
-**[INSERT IMAGE]**
+![Fixing the permissions via chown](https://github.com/SSModelGit/DokerFiles/blob/master/comparch/docs-imgs/chown_ex_fix.png)
 
 And that's it!
 
