@@ -104,6 +104,21 @@ For the most part, it's the standard terminal-based Ubuntu experience. `cd` arou
 |   +-- [contents of volume attached]/
 ```
 You can ignore the `installs/` folder, as it just contains the source code for building the base programs.
+## Changing folder permissions
+Occasionally, you might run into an issue where you're not given permission to edit a folder. Most of the time, it's best to listen and not edit the folder. However, in Docker, it turns out that sometimes folders in the home directory (i.e. folders whose locations are `/home/comparch/<something>`) also give permission issues. You _should_ have permission to edit these folders, and so to fix the issue, follow the steps below:
+
+Say a folder is not letting you edit its contents, like in the image below (here, we apparently don't have permission to edit the `volumes` folder).
+**[INSERT IMAGE]**
+
+1. `cd ..` to the parent folder, like so. Run `ll` in terminal to see the permissions - note in the image below `volumes` has permissions `root:root`.
+**[INSERT IMAGE]**
+2. Change permissions via the command below. Run `ll` again in terminal to confirm the change.
+```bash
+sudo chown -R comparch:comparch <folder-name>
+```
+**[INSERT IMAGE]**
+
+And that's it!
 
 ## Using tmux
 Running Docker in terminal is like SSH-ing into another computer; in particular, the Docker session occupies the entire terminal window. This can become a pain - you can only run one program from the terminal window, so now you can only run one process within your Docker container? There are ways around this, namely the `docker exec -it ...` command explained in the [Basic Commands](https://github.com/SSModelGit/DokerFiles/wiki/Basic-Commands) page. However, there's another method: using `tmux`.
